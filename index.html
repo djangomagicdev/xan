@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>xanax — notice : information de l’utilisateur</title>
+<meta name="description" content="Une œuvre en six sections : une notice de médicament réécrite. L’angoisse, le calme chimique, la dépendance, le sevrage, la dépression — et l’aube.">
+<meta name="theme-color" content="#050406">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="xanax — notice : information de l’utilisateur">
+<meta property="og:description" content="Veuillez lire attentivement cette notice avant de vous oublier.">
+<meta property="og:url" content="https://djangomagicdev.github.io/xan/">
+<meta property="og:image" content="https://djangomagicdev.github.io/xan/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="« Xanax » en grandes lettres sur un fond liquide rose et lavande, une gélule pêche et blanche flotte à côté.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://djangomagicdev.github.io/xan/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="thoughts" class="thoughts" aria-hidden="true"></div>
+
+<!-- ============ PORTE ============ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="gate__box">
+    <p class="gate__brand mono" id="gate-t">xanax 0,25&nbsp;mg — comprimé sécable — boîte de&nbsp;30</p>
+    <dl class="gate__comp mono">
+      <div><dt>Composition</dt><dd>anxiété, dépendance, dépression.</dd></div>
+      <div><dt>Excipients à effet notoire</dt><dd>sons, lumières, mouvements, scintillements.</dd></div>
+      <div><dt>Voie d’administration</dt><dd>oculaire et auriculaire. casque conseillé.</dd></div>
+    </dl>
+    <div class="gate__btns">
+      <button type="button" class="gate__open" id="gate-sound">ouvrir la boîte</button>
+      <button type="button" class="gate__mute mono" id="gate-mute">sans le son</button>
+    </div>
+    <p class="gate__note mono">une œuvre — ni notice officielle, ni avis médical</p>
+  </div>
+</div>
+
+<div class="hud hud--tl" aria-hidden="true">
+  <span>xanax 0,25&nbsp;mg</span><span class="hud__sep">/</span><span id="hud-sec">notice</span>
+</div>
+<div class="hud hud--tr">
+  <span class="hud__dose" aria-hidden="true">prises <b id="hud-dose">00</b>/30</span>
+  <button id="sound" class="sound" type="button" aria-pressed="true" aria-label="Couper le son"><span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound__txt">son</span></button>
+</div>
+<nav class="rail" aria-label="Sections de la notice">
+  <a href="#s1" data-sec="1">01</a>
+  <a href="#s2" data-sec="2">02</a>
+  <a href="#s3" data-sec="3">03</a>
+  <a href="#s4" data-sec="4">04</a>
+  <a href="#s5" data-sec="5">05</a>
+  <a href="#s6" data-sec="6">06</a>
+</nav>
+<div class="progress" aria-hidden="true"></div>
+
+<main id="notice">
+
+<!-- ============ COUVERTURE ============ -->
+<section id="s0" class="intro" aria-label="Couverture">
+  <div class="intro__inner">
+    <p class="kicker">Notice&nbsp;: information de l’utilisateur</p>
+    <h1 class="title chars" id="title">Xanax</h1>
+    <p class="intro__dose mono">0,25&nbsp;mg · comprimé sécable · alprazolam</p>
+    <p class="intro__lede" id="lede">Veuillez lire attentivement cette notice<br>avant de vous oublier.</p>
+    <button id="swallow" class="pill-btn" type="button" aria-label="Avaler le comprimé et commencer la lecture">
+      <span class="pill-btn__body" aria-hidden="true"><span class="pill-btn__a"></span><span class="pill-btn__b"></span><span class="pill-btn__gloss"></span></span>
+      <span class="pill-btn__label" aria-hidden="true">avaler</span>
+    </button>
+  </div>
+  <p class="intro__after mono" id="after" aria-live="polite"></p>
+</section>
+
+<!-- ============ ENCADRÉ ============ -->
+<section id="encadre" class="encadre" aria-label="Avant de commencer">
+  <div class="encadre__box" data-reveal>
+    <p class="encadre__lead">Veuillez lire attentivement cette notice avant de vous oublier. Elle contient des informations importantes pour vous.</p>
+    <ul>
+      <li>Gardez cette notice. Vous pourriez avoir besoin de la relire.</li>
+      <li>Si vous avez d’autres questions, posez-les à quelqu’un qui vous aime.</li>
+      <li>Ce médicament vous a été personnellement prescrit. Ne le donnez à personne, même si sa tristesse ressemble à la vôtre.</li>
+      <li>Si vous ressentez quoi que ce soit, parlez-en.</li>
+    </ul>
+  </div>
+  <nav class="toc" data-reveal aria-label="Que contient cette notice ?">
+    <p class="toc__title mono">Que contient cette notice&#8239;?</p>
+    <ol>
+      <li><a href="#s1"><span>1.</span> Qu’est-ce que XANAX et dans quels cas est-il utilisé&#8239;?</a></li>
+      <li><a href="#s2"><span>2.</span> Quelles sont les informations à connaître avant de prendre XANAX&#8239;?</a></li>
+      <li><a href="#s3"><span>3.</span> Comment prendre XANAX&#8239;?</a></li>
+      <li><a href="#s4"><span>4.</span> Quels sont les effets indésirables éventuels&#8239;?</a></li>
+      <li><a href="#s5"><span>5.</span> Comment conserver XANAX&#8239;?</a></li>
+      <li><a href="#s6"><span>6.</span> Contenu de l’emballage et autres informations</a></li>
+    </ol>
+  </nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1" class="chapter" data-chapter="1">
+  <header class="ch-head" data-reveal>
+    <span class="ch-num" aria-hidden="true">1</span>
+    <p class="ch-kicker mono">section 1 / 6</p>
+    <h2 class="ch-title">Qu’est-ce que XANAX et dans quels cas est-il utilisé&#8239;?</h2>
+  </header>
+
+  <p class="clinical" data-reveal>Classe pharmacothérapeutique&nbsp;: anxiolytiques, dérivés des benzodiazépines.</p>
+
+  <p class="verse split l" data-reveal>C’est une main posée<br>sur ta poitrine.</p>
+  <p class="verse split r" data-reveal>C’est le volume du monde,<br><span class="halved">baissé de moitié.</span></p>
+  <p class="verse split c" data-reveal>Une couverture lestée<br><em class="small-line">de zéro virgule vingt-cinq milligramme.</em></p>
+
+  <p class="clinical push-r" data-reveal>Ce médicament est indiqué dans le traitement symptomatique des manifestations anxieuses sévères et/ou invalidantes.</p>
+
+  <p class="verse split l" data-reveal>Il est utilisé dans les cas<br>où il y a trop.</p>
+  <p class="verse split too r" data-reveal><span class="t1">Trop de bruit.</span><br><span class="t2">Trop de cœur.</span><br><span class="t3">Trop de toi.</span></p>
+
+  <p class="whisper c" data-reveal>Pendant quelques heures, il n’y a plus rien du tout.</p>
+  <p class="verse split c xl" data-reveal>C’est merveilleux.</p>
+  <p class="whisper c faint" data-reveal>C’est exactement ça, le problème.</p>
+</section>
+
+<div class="bands" aria-hidden="true">
+  <div class="band band--warn"><div class="band__track"><span>⚠&#xFE0E; peut entraîner une dépendance physique et psychique ⚠&#xFE0E; ne pas associer à l’alcool ⚠&#xFE0E; ne jamais arrêter brutalement ⚠&#xFE0E; amnésie antérograde ⚠&#xFE0E; tolérance ⚠&#xFE0E; effet rebond ⚠&#xFE0E; peut entraîner une dépendance physique et psychique ⚠&#xFE0E; ne pas associer à l’alcool ⚠&#xFE0E; ne jamais arrêter brutalement ⚠&#xFE0E; amnésie antérograde ⚠&#xFE0E; tolérance ⚠&#xFE0E; effet rebond&nbsp;</span><span>⚠&#xFE0E; peut entraîner une dépendance physique et psychique ⚠&#xFE0E; ne pas associer à l’alcool ⚠&#xFE0E; ne jamais arrêter brutalement ⚠&#xFE0E; amnésie antérograde ⚠&#xFE0E; tolérance ⚠&#xFE0E; effet rebond ⚠&#xFE0E; peut entraîner une dépendance physique et psychique ⚠&#xFE0E; ne pas associer à l’alcool ⚠&#xFE0E; ne jamais arrêter brutalement ⚠&#xFE0E; amnésie antérograde ⚠&#xFE0E; tolérance ⚠&#xFE0E; effet rebond&nbsp;</span></div></div>
+  <div class="band band--sweet"><div class="band__track"><span>doux ✦ léger ✦ rien ne presse ✦ rien ne blesse ✦ tout glisse ✦ coton ✦ guimauve ✦ silence ✦ encore ✦ doux ✦ léger ✦ rien ne presse ✦ rien ne blesse ✦ tout glisse ✦ coton ✦ guimauve ✦ silence ✦ encore ✦&nbsp;</span><span>doux ✦ léger ✦ rien ne presse ✦ rien ne blesse ✦ tout glisse ✦ coton ✦ guimauve ✦ silence ✦ encore ✦ doux ✦ léger ✦ rien ne presse ✦ rien ne blesse ✦ tout glisse ✦ coton ✦ guimauve ✦ silence ✦ encore ✦&nbsp;</span></div></div>
+</div>
+
+<!-- ============ 2 ============ -->
+<section id="s2" class="chapter" data-chapter="2">
+  <header class="ch-head" data-reveal>
+    <span class="ch-num" aria-hidden="true">2</span>
+    <p class="ch-kicker mono">section 2 / 6</p>
+    <h2 class="ch-title">Quelles sont les informations à connaître avant de prendre XANAX&#8239;?</h2>
+  </header>
+
+  <h3 class="sub" data-reveal>Ne prenez jamais XANAX&nbsp;:</h3>
+  <ul class="never">
+    <li class="never__clin" data-reveal>si vous êtes allergique à l’alprazolam ou à l’un des autres composants&#8239;;</li>
+    <li class="never__clin" data-reveal>en cas d’insuffisance respiratoire grave, d’apnée du sommeil, d’insuffisance hépatique grave ou de myasthénie&#8239;;</li>
+    <li class="never__poem" data-reveal>si vous pensez qu’il va régler quelque chose&#8239;;</li>
+    <li class="never__poem" data-reveal>si vous comptez déjà ceux qui restent avant de compter les jours&#8239;;</li>
+    <li class="never__poem" data-reveal>si c’est pour ne pas avoir à le dire.</li>
+  </ul>
+
+  <h3 class="sub" data-reveal>Avertissements et précautions</h3>
+  <p class="verse split l" data-reveal>C’est écrit en petit,<br>parce que personne ne le lit.</p>
+
+  <div class="fine" id="fine" data-reveal>
+    <p class="fine__text" id="fine-text"><b>Dépendance.</b> L’utilisation de benzodiazépines et de médicaments apparentés peut conduire à une dépendance physique et psychique. Le risque augmente avec la dose et la durée du traitement&#8239;; il est plus élevé en cas d’antécédents d’alcoolisme ou d’autres dépendances. <b>Tolérance.</b> Après quelques semaines, l’effet peut diminuer&nbsp;: la même dose ne fait plus la même chose. <b>Rebond.</b> À l’arrêt, l’anxiété qui avait justifié le traitement peut revenir, plus intense qu’avant. <b>Amnésie.</b> Une amnésie antérograde peut survenir dans les heures qui suivent la prise&nbsp;: on vit, on parle, on ne s’en souvient pas. <b>Sevrage.</b> Un arrêt brutal peut provoquer insomnie, anxiété, tremblements, irritabilité, sueurs, maux de tête, douleurs musculaires et, dans les cas graves, confusion, hallucinations, convulsions. L’arrêt doit toujours être progressif — sur des semaines, parfois des mois — et accompagné par un médecin. <b>Durée.</b> En France, un traitement anxiolytique par benzodiazépine ne devrait pas dépasser douze semaines, période de diminution comprise. <b>Associations.</b> L’alcool, les opioïdes et les autres dépresseurs du système nerveux central majorent l’effet sédatif et peuvent entraîner une dépression respiratoire. <span class="fine__secret">Tu as lu jusqu’ici&#8239;? Personne ne lit jusqu’ici. Maintenant tu sais. Ça ne change rien — ou alors un tout petit peu. C’est pour ce tout petit peu qu’on l’écrit.</span></p>
+    <div class="loupe" aria-hidden="true"><div class="loupe__inner"></div></div>
+  </div>
+  <p class="fine__hint mono" data-reveal><span class="hint-hover">passe la loupe sur les petits caractères</span><span class="hint-touch">pose le doigt sur les petits caractères</span> · <button type="button" id="fine-big" class="link-btn" aria-pressed="false">les lire en grand</button></p>
+
+  <h3 class="sub" data-reveal>XANAX avec de l’alcool, des opioïdes ou d’autres calmants</h3>
+  <p class="verse split r" data-reveal>Ne mélangez pas.<br>Le calme multiplié par le calme,<br>ça s’appelle ne plus respirer.</p>
+
+  <div class="picto" data-reveal>
+    <svg class="picto__svg" viewBox="0 0 120 108" role="img" aria-label="Pictogramme : conduite, niveau 2">
+      <path d="M60 6 L114 101 H6 Z" fill="#f39200" stroke="#151515" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M36 74 h48 v-7 c0-3-2-5-5-5 h-3 l-6-9 c-1-2-3-3-5-3 h-10 c-2 0-4 1-5 3 l-6 9 h-3 c-3 0-5 2-5 5 z" fill="#151515"/>
+      <circle cx="46" cy="76" r="5" fill="#151515" stroke="#f39200" stroke-width="2"/>
+      <circle cx="74" cy="76" r="5" fill="#151515" stroke="#f39200" stroke-width="2"/>
+      <text x="60" y="95" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#151515">NIVEAU 2</text>
+    </svg>
+    <div class="picto__txt">
+      <p class="picto__clin mono">Conduite de véhicules et utilisation de machines — niveau&nbsp;2&nbsp;: soyez très prudent. Ne pas conduire sans l’avis d’un professionnel de santé.</p>
+      <p class="whisper">Ne conduis pas. Laisse quelqu’un te ramener.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" class="chapter chapter--take" data-chapter="3">
+  <header class="ch-head" data-reveal>
+    <span class="ch-num" aria-hidden="true">3</span>
+    <p class="ch-kicker mono">section 3 / 6</p>
+    <h2 class="ch-title">Comment prendre XANAX&#8239;?</h2>
+  </header>
+  <p class="clinical" data-reveal>Respectez toujours la posologie indiquée par votre médecin. En cas de doute, demandez-lui.</p>
+
+  <div class="pin" id="pin">
+    <div class="pin__stage">
+      <div class="pin__top">
+        <p class="pin__instr mono"><span class="hint-hover">appuie sur un alvéole</span><span class="hint-touch">touche un alvéole</span></p>
+        <div class="meters mono" aria-hidden="true">
+          <div class="meter"><span>effet</span><i id="m-effect"></i></div>
+          <div class="meter"><span>besoin</span><i id="m-need"></i></div>
+          <div class="meter meter--day"><span>jour</span><b id="m-day">00</b></div>
+        </div>
+      </div>
+      <div class="blister-wrap">
+        <div class="blister" id="blister" role="group" aria-label="Plaquette de trente comprimés">
+          <div class="blister__print" aria-hidden="true"></div>
+        </div>
+      </div>
+      <aside class="diary" aria-label="Journal">
+        <p class="diary__label mono">journal</p>
+        <ol id="diary" aria-live="polite"></ol>
+      </aside>
+      <p class="bmsg" id="bmsg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="after" id="s3-after">
+    <h3 class="sub" data-reveal>Si vous avez pris plus de XANAX que vous n’auriez dû</h3>
+    <p class="verse split l" data-reveal>Vous ne le saurez pas.<br>Quelqu’un d’autre devra<br>le savoir pour vous.</p>
+    <p class="clinical" data-reveal>Appelez le 15 ou le 112, surtout en cas de mélange avec de l’alcool ou des opioïdes. Ne restez pas seul·e.</p>
+
+    <h3 class="sub" data-reveal>Si vous oubliez de prendre XANAX</h3>
+    <p class="verse split r" data-reveal>Vous n’oublierez pas.<br>C’est la seule chose<br>dont vous vous souviendrez.</p>
+
+    <h3 class="sub" data-reveal>Si vous arrêtez de prendre XANAX</h3>
+    <p class="verse split c" data-reveal>Pas d’un coup.<br>Jamais d’un coup.</p>
+    <p class="whisper c" data-reveal>Le corps a appris à respirer avec lui. Il faut lui réapprendre à respirer seul — lentement, avec un médecin. Ça prend des semaines, parfois des mois. Ça se fait.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" class="chapter chapter--fx" data-chapter="4">
+  <header class="ch-head" data-reveal>
+    <span class="ch-num" aria-hidden="true">4</span>
+    <p class="ch-kicker mono">section 4 / 6</p>
+    <h2 class="ch-title">Quels sont les effets indésirables éventuels&#8239;?</h2>
+  </header>
+  <p class="clinical" data-reveal>Comme tous les médicaments, ce médicament peut provoquer des effets indésirables, mais ils ne surviennent pas systématiquement chez tout le monde.</p>
+  <p class="verse split c xl" data-reveal>Chez toi, si.</p>
+
+  <div class="freq">
+    <h3 class="freq__h mono" data-reveal>Très fréquent <small>plus d’1 personne sur 10</small></h3>
+    <p class="fx fx-somnolence chars" data-reveal>somnolence</p>
+    <p class="fx fx-sedation" id="fx-sed" data-reveal>sédation</p>
+    <p class="fx fx-fatigue" id="fx-fat" data-reveal>fatigue</p>
+  </div>
+
+  <div class="freq">
+    <h3 class="freq__h mono" data-reveal>Fréquent <small>jusqu’à 1 personne sur 10</small></h3>
+    <p class="fx fx-elocution chars" data-reveal>élocution pâteuse</p>
+    <p class="fx fx-vertige" data-reveal>vertiges</p>
+    <p class="fx fx-confusion" id="fx-conf" data-reveal>confusion</p>
+    <div class="amnesia" id="amnesia">
+      <p class="fx fx-memoire" data-reveal>troubles de la mémoire</p>
+      <p class="amnesia__text" id="amnesia-text">Tu ne te souviendras pas de cette phrase. Ni de celle-ci. Ni de samedi soir, ni de ce que tu as dit à ta sœur, ni de la fin du film, ni de son visage le jour du départ. Les jours glissent comme l’eau sur un comprimé enrobé. Tu peux remonter vérifier, si tu veux.</p>
+    </div>
+  </div>
+
+  <div class="freq">
+    <h3 class="freq__h mono" data-reveal>Peu fréquent <small>jusqu’à 1 personne sur 100</small></h3>
+    <p class="fx fx-flat" data-reveal>émoussement affectif</p>
+    <p class="flat" data-reveal>tu ne ressens plus grand-chose. ni le pire. ni le meilleur. c’était le but, non&#8239;?</p>
+  </div>
+
+  <div class="freq">
+    <h3 class="freq__h mono" data-reveal>Fréquence indéterminée</h3>
+    <p class="fx fx-dependance" id="fx-dep" data-reveal>dépendance</p>
+    <p class="whisper" data-reveal><span class="hint-hover">Regarde ton curseur.</span><span class="hint-touch">Regarde en bas de l’écran.</span> Il te suit. Il te suivra partout.</p>
+  </div>
+
+  <div class="sevrage" id="sevrage">
+    <div class="sevrage__pin">
+      <p class="sevrage__title">syndrome de sevrage</p>
+      <ul class="sevrage__list" id="sevrage-list">
+        <li>anxiété rebond</li>
+        <li>insomnie</li>
+        <li>tremblements</li>
+        <li>sueurs</li>
+        <li>irritabilité</li>
+        <li>douleurs</li>
+        <li>confusion</li>
+        <li>dans les cas graves&nbsp;: convulsions</li>
+      </ul>
+      <p class="sevrage__cap">ton cœur bat comme au premier jour. en plus fort.</p>
+    </div>
+  </div>
+
+  <div class="crash" id="crash">
+    <p class="fx fx-depression" data-reveal>humeur dépressive</p>
+    <p class="crash__meta mono" data-reveal>fréquence&nbsp;: indéterminée · durée&nbsp;: indéterminée</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" class="chapter chapter--void" data-chapter="5">
+  <header class="ch-head" data-reveal>
+    <span class="ch-num" aria-hidden="true">5</span>
+    <p class="ch-kicker mono">section 5 / 6</p>
+    <h2 class="ch-title">Comment conserver XANAX&#8239;?</h2>
+  </header>
+
+  <div class="void-line" data-reveal>
+    <p class="void-line__rule mono">Tenir hors de la vue et de la portée des enfants.</p>
+    <p class="whisper">Hors de la vue de tout le monde, en fait.<br>Toi aussi, tu te ranges.</p>
+  </div>
+  <div class="void-line" data-reveal>
+    <p class="void-line__rule mono">À conserver à l’abri de la lumière.</p>
+    <p class="whisper">Les rideaux restent fermés.<br>Midi a la couleur de minuit.</p>
+  </div>
+  <div class="void-line" data-reveal>
+    <p class="void-line__rule mono">À conserver à l’abri de l’humidité.</p>
+    <p class="whisper">Ne pas pleurer.<br>Ça abîme le produit.</p>
+  </div>
+  <div class="void-line" data-reveal>
+    <p class="void-line__rule mono">Ne pas conserver au-dessus de 25&nbsp;°C.</p>
+    <p class="whisper">Rester tiède.<br>Ni joie ni chagrin. Tiède.</p>
+  </div>
+
+  <p class="tiny-line" data-reveal>il est 4&nbsp;h&nbsp;12.</p>
+  <p class="tiny-line" data-reveal>tu es encore là&#8239;?</p>
+  <p class="tiny-line tiny-line--close" data-reveal>moi aussi.</p>
+
+  <div class="void-line" data-reveal>
+    <p class="void-line__rule mono">N’utilisez pas ce médicament après la date de péremption indiquée sur la boîte.</p>
+    <p class="whisper">Il y a une date sur la boîte.<br>Il n’y en a aucune sur toi.<br>Rien de toi n’est périmé.</p>
+  </div>
+  <div class="void-line" data-reveal>
+    <p class="void-line__rule mono">Ne jetez aucun médicament avec les ordures ménagères. Rapportez-les à votre pharmacien.</p>
+    <p class="whisper">Et toi, ne te jette pas avec les ordures ménagères.<br>Confie-toi à quelqu’un.<br>Ces mesures contribueront à te protéger.</p>
+  </div>
+
+  <div class="breath" id="breath">
+    <p class="breath__intro mono" data-reveal>avant la dernière section, respire avec moi</p>
+    <div class="breath__circle" id="breath-circle" aria-hidden="true">
+      <span class="breath__label" id="breath-label">inspire</span>
+    </div>
+    <p class="breath__meta mono" data-reveal>inspire 4 secondes · garde 2 · expire 6</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" class="chapter chapter--dawn" data-chapter="6">
+  <header class="ch-head" data-reveal>
+    <span class="ch-num" aria-hidden="true">6</span>
+    <p class="ch-kicker mono">section 6 / 6</p>
+    <h2 class="ch-title">Contenu de l’emballage et autres informations</h2>
+  </header>
+
+  <h3 class="sub" data-reveal>Ce que contient XANAX</h3>
+  <p class="clinical" data-reveal>La substance active est&nbsp;: l’alprazolam.<br>Les autres composants sont&nbsp;:</p>
+  <ul class="components" id="components">
+    <li data-reveal>trois anniversaires</li>
+    <li data-reveal>deux étés presque entiers</li>
+    <li data-reveal>la voix de ta mère au téléphone</li>
+    <li data-reveal>le goût du café</li>
+    <li data-reveal>l’envie</li>
+    <li data-reveal>la colère, la bonne</li>
+    <li data-reveal>des après-midis entiers</li>
+    <li data-reveal>le prénom de quelqu’un, à une fête</li>
+    <li data-reveal>tes rêves</li>
+    <li data-reveal>le reste</li>
+  </ul>
+
+  <p class="verse split l" id="restore" data-reveal>Rien de tout cela n’est perdu.<br>C’est rangé quelque part.</p>
+  <p class="verse split r" data-reveal>Ça revient lentement,<br>comme le sang<br>dans une main engourdie.</p>
+  <p class="whisper r" data-reveal>Ça picote un peu. C’est bon signe.</p>
+
+  <h3 class="sub" data-reveal>Titulaire de l’autorisation de mise sur le marché</h3>
+  <p class="verse split c xxl" id="toi" data-reveal>toi.</p>
+  <p class="whisper c" data-reveal>Tu as toujours eu l’autorisation.<br>D’aller mal. De le dire. De recommencer.</p>
+
+  <h3 class="sub" data-reveal>La dernière date à laquelle cette notice a été révisée est&nbsp;:</h3>
+  <p class="verse c date" data-reveal><time id="today">aujourd’hui</time></p>
+
+  <div class="blank" data-reveal>
+    <p class="whisper c">La suite de la notice est blanche.</p>
+    <label class="blank__label mono" for="release">écris ce que tu veux laisser ici — rien n’est envoyé, rien n’est gardé</label>
+    <input id="release" class="blank__input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" enterkeyhint="done" placeholder="…">
+  </div>
+
+  <div class="help" id="help" data-reveal>
+    <h3 class="sub">Autres informations</h3>
+    <ul>
+      <li><span class="help__k"><a href="tel:3114">3114</a></span><span>numéro national de prévention du suicide · gratuit, 24&nbsp;h/24, 7&nbsp;j/7</span></li>
+      <li><span class="help__k"><a href="tel:0800231313">0&nbsp;800&nbsp;23&nbsp;13&nbsp;13</a></span><span>Drogues Info Service · anonyme et gratuit, 7&nbsp;j/7</span></li>
+      <li><span class="help__k"><a href="tel:15">15</a> · <a href="tel:112">112</a></span><span>urgence médicale · numéro d’urgence européen</span></li>
+      <li><span class="help__k"><a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></span><span>ailleurs dans le monde</span></li>
+      <li><span class="help__k">benzodiazépines</span><span>ne jamais arrêter seul·e et d’un coup&nbsp;: un médecin, un pharmacien ou un CSAPA peuvent accompagner la diminution.</span></li>
+    </ul>
+  </div>
+
+  <footer class="end">
+    <p class="verse split c" data-reveal>Gardez cette notice.<br>Vous pourriez avoir besoin de la relire.</p>
+    <button type="button" id="reread" class="reread mono">↺ relire la notice</button>
+    <p class="end__meta mono">xan — une notice réécrite · œuvre d’art, ni notice officielle ni avis médical<br>aucun cookie, aucun traceur — rien de ce que tu écris ne quitte cette page</p>
+  </footer>
+</section>
+
+</main>
+
+<div id="companion" class="companion" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<noscript>
+  <style>
+    .gate, .hud, .rail, .progress, .pill-btn, .pin, .thoughts { display: none !important; }
+    [data-reveal] { opacity: 1 !important; filter: none !important; transform: none !important; }
+    body { background: #120e14; }
+  </style>
+</noscript>
+
+<script src="js/audio.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
