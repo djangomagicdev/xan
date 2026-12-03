@@ -905,4 +905,4 @@ html:not(.is-started) .title .ch {
 .og .hud, .og .rail, .og .progress, .og .intro__after, .og .companion, .og .pill-btn { display: none !important; }
 
 /* lignes équilibrées : pas de mot orphelin en fin de vers */
-.verse, .whisper, .sub, .ch-title, .clinical, .sevrage__cap { text-wrap: balance; }
+.verse, .whisper, .sub, .ch-title, .clinical, .sevrage__cap, .diary li, .bmsg { text-wrap: balance; }
