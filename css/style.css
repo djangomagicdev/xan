@@ -497,7 +497,7 @@ html:not(.is-started) .title .ch {
   font-variation-settings: "SOFT" var(--soft), "WONK" var(--wonk);
 }
 
-.fine { position: relative; max-width: 560px; margin: 8vh auto 0; cursor: zoom-in; touch-action: none; }
+.fine { position: relative; max-width: 560px; margin: 8vh auto 0; cursor: zoom-in; touch-action: pan-y; }
 .fine__text {
   margin: 0; font-family: var(--mono); font-size: 5.4px; line-height: 1.55;
   letter-spacing: .01em; text-align: justify; color: var(--ink); opacity: .8;

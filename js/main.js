@@ -358,7 +358,21 @@
     if (n >= 30) {
       B.done = true;
       els.blister.classList.add('is-empty');
-      if (!quiet) { setTimeout(() => showMsg('La boîte est vide.', 4600), 900); AU.empty(); }
+      if (!quiet) { setTimeout(() => showMsg('La boîte est vide. Tu peux descendre.', 4600), 900); AU.empty(); }
+      shortenPin();
+    }
+  }
+
+  /* boîte vidée à la main : il ne reste rien à faire dans l’épingle,
+     on raccourcit ce qui reste à faire défiler (tout se passe sous l’écran, rien ne saute) */
+  function shortenPin() {
+    const pin = els.pin;
+    if (!pin) return;
+    const vh = Math.max(1, innerHeight), into = Math.max(0, -pin.getBoundingClientRect().top);
+    const h = Math.round(into + vh * 1.45);
+    if (h < pin.offsetHeight - 4) {
+      pin.style.height = h + 'px';
+      remeasure();
     }
   }
 
@@ -667,6 +681,7 @@
     fine.addEventListener('pointerdown', (e) => { if (fine.classList.contains('is-big')) return; sync(); move(e); fine.classList.add('is-looking'); });
     fine.addEventListener('pointermove', (e) => { if (!fine.classList.contains('is-big')) move(e); });
     fine.addEventListener('pointerleave', () => fine.classList.remove('is-looking'));
+    fine.addEventListener('pointercancel', () => fine.classList.remove('is-looking'));
     fine.addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') fine.classList.remove('is-looking'); });
     const btn = $('#fine-big');
     btn.addEventListener('click', () => {
