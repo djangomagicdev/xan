@@ -1,42 +1,43 @@
-# xan
+# xan — ce soir / hier
 
 **→ [djangomagicdev.github.io/xan](https://djangomagicdev.github.io/xan/)**
 
-*Veuillez lire attentivement cette notice avant de vous oublier.*
+*Putain que c’est bon. Mais putain, j’ai fait quoi hier ?*
 
-Une œuvre web en une seule page : la notice d’un anxiolytique, réécrite.
-L’angoisse, le calme chimique, l’habitude, la tolérance, l’oubli, le sevrage,
-la dépression, puis l’aube. La page change avec ce que tu lis : le fond, la
-lumière, la musique et même la typographie.
+Une œuvre web interactive, mais pas trop : une nuit sous Xanax vécue en cinq
+minutes, puis le lendemain matin. La nuit, tu ne fais presque rien : tu bouges,
+tu cliques, tu maintiens. Le matin, ton téléphone te raconte ce que tu as fait.
+Et ce que tu as fait, c’est toi qui l’as fait : la page retient tes photos, tes
+phrases et le message que tu as écrit, et te les rend au réveil.
 
-Casque conseillé. Compte une quinzaine de minutes.
+Casque conseillé.
 
-## La notice
+## Le déroulé
 
 | | |
 |---|---|
-| **la boîte** | Composition : anxiété, dépendance, dépression. On l’ouvre avec ou sans le son. |
-| **l’intro** | Des pensées intrusives, des notifications, un cœur trop rapide. Un comprimé. *Avaler.* |
-| **1. Qu’est-ce que c’est** | Le monde, volume baissé de moitié. Un liquide pastel et des gélules qui flottent. |
-| **2. Avant de prendre** | Les petits caractères. Une loupe pour les lire, ou pas. |
-| **3. Comment prendre** | Une plaquette de 30 alvéoles à percer, un journal, des jauges *effet* et *besoin*. Chaque comprimé fait un peu moins d’effet que le précédent. Et si tu n’appuies pas, ça finit par se faire tout seul. |
-| **4. Effets indésirables** | Somnolence, sédation, élocution pâteuse. Les mots s’effacent derrière toi pendant que tu lis. Puis le sevrage, et la chute. |
-| **5. Comment conserver** | À l’abri de la lumière. Un temps pour respirer ensemble. |
-| **6. Contenu de l’emballage** | Ce que la boîte contenait vraiment, puis ce qui revient. Un champ blanc pour y laisser quelque chose (rien n’est envoyé, rien n’est gardé). Et l’aube. |
+| **ce soir** | 22:14, chez toi. Des pensées qui se bousculent, un cœur trop rapide. Un comprimé : *maintiens pour le prendre*. La chaleur monte depuis le centre de l’écran. |
+| **la nuit** | Chez toi, le Comptoir, la Nuit, dehors, chez quelqu’un, la baignoire. Bouger fait sonner la nuit, cliquer prend une photo au flash et te fait dire n’importe quoi. Un *encore un ?* qui passe. Un message à quelqu’un à qui il ne fallait pas écrire. Et des trous noirs. |
+| **hier** | 11:47, l’écran verrouillé. Les notifications reconstituent la nuit : la story publique, la note du bar, l’appel de quatorze minutes, les photos dont tu ne te souviens pas. Une frise pleine de trous. Sam, qui raconte la baignoire. La plaquette : il en manque plus que tu ne crois. |
+| **le choix** | *Juste un demi. Pour tenir la journée.* Ou respirer. Si tu reprends, la nuit recommence, un peu moins bonne à chaque fois : les couleurs pâlissent, la musique se désaccorde, la plaquette se vide. |
 
 ## Sous la peau
 
-- **HTML, CSS et JavaScript, sans dépendance ni build.** La page est servie telle quelle par GitHub Pages.
-- **Un shader WebGL écrit à la main.** Fluide en fbm à domaine déformé, veines rouges qui battent au rythme d’un cœur, liquide irisé, gélules en SDF, postérisation pour la tolérance, glitch pour le sevrage, brouillard pour la dépression, soleil levant pour la fin. Sa résolution s’adapte à la machine.
-- **Une bande-son générative en Web Audio, sans aucun fichier audio.** Des nappes d’accords qui suivent l’humeur, un cœur, une boîte à musique, un piano mineur, une horloge, des grésillements, un souffle.
-- **Une typographie vivante.** Les axes variables *SOFT* et *WONK* de Fraunces s’adoucissent avec le calme. La couleur de l’encre suit la luminosité du fond.
-- **Respectueuse.** `prefers-reduced-motion` est pris en compte, on peut tout faire sans le son, et le glitch est bridé pour la photosensibilité. Aucun cookie, aucun traceur, aucune requête externe.
+- **HTML, CSS et JavaScript, sans dépendance ni build.** Servi tel quel par GitHub Pages.
+- **Deux passes WebGL écrites à la main.** Une scène en basse résolution avec rémanence (bokeh en couches, pluie, caustiques, flash, la chambre du matin), puis un post-traitement plein écran (aberration chromatique, vision double, halo, migraine, grain). La résolution s’adapte à la machine.
+- **Une bande-son générative en Web Audio, sans aucun fichier.** Une ambiance par lieu (nappes, piano de bar, club à 118 bpm, rue étouffée, gouttes), des clochettes sous le curseur, un cœur qui ralentit quand le comprimé agit, des notifications, et la tolérance qui désaccorde tout.
+- **Un metteur en scène asynchrone.** Chaque acte attend ce que tu fais, ou finit par le faire à ta place.
+- **Respectueuse.** `prefers-reduced-motion` est pris en compte, on peut tout faire sans le son et au clavier (espace pour flasher, maintenir et respirer, **M** pour couper le son). Aucun cookie, aucun traceur, aucune requête externe : rien de ce que tu écris ou photographies ne quitte ton écran.
+
+La première version, une notice de médicament réécrite, reste dans l’historique
+(tag `v1-notice`).
 
 ## Avertissement
 
-C’est une œuvre d’art, pas une notice officielle ni un avis médical.
-Ne modifie jamais un traitement sans en parler à un médecin.
-Les benzodiazépines ne s’arrêtent **jamais** seul·e et d’un coup :
+C’est une œuvre d’art, pas un avis médical.
+Les benzodiazépines mélangées à l’alcool peuvent provoquer des trous noirs, des chutes
+et une dépression respiratoire.
+Elles ne s’arrêtent **jamais** seul·e et d’un coup :
 un médecin, un pharmacien ou un CSAPA peuvent accompagner la diminution.
 
 ## Si ça ne va pas
